@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppleHub — Anuradhapura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2A6B;
+    --blue:#1D4ED8;
+    --blue-light:#4F8FFF;
+    --yellow:#FFC94A;
+    --yellow-soft:#FFE7AE;
+    --ink:#0A1128;
+    --surface:#F3F7FF;
+    --surface-alt:#E7EFFF;
+    --white:#FFFFFF;
+    --line:#D9E4FA;
+    --shadow-color: 220 70% 30%;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--surface);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Sora', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+
+  /* ===== top strip ===== */
+  .topstrip{
+    background:var(--navy);
+    color:#B9CBFF;
+    font-size:12.5px;
+    letter-spacing:.03em;
+    padding:8px 0;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .topstrip b{color:var(--yellow);}
+
+  /* ===== nav ===== */
+  header.nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1240px; margin:0 auto;
+    gap:24px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Sora'; font-weight:800; font-size:22px; color:var(--navy);}
+  .logo-mark{
+    width:34px; height:34px; position:relative; flex-shrink:0;
+    perspective:200px;
+  }
+  .logo-mark .core{
+    position:absolute; inset:8px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--blue-light), var(--navy) 75%);
+    box-shadow:0 3px 8px rgba(11,42,107,.4);
+  }
+  .logo-mark .ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:3px solid var(--yellow);
+    border-top-color:transparent; border-left-color:transparent;
+    animation:spin 6s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .logo span{color:var(--blue);}
+  nav.links{display:flex; gap:28px; align-items:center; font-size:15px; font-weight:600; color:var(--ink);}
+  nav.links .item{position:relative; padding:10px 0; cursor:pointer; display:flex; align-items:center; gap:4px;}
+  nav.links .item:hover{color:var(--blue);}
+  nav.links .caret{font-size:10px; opacity:.6; transition:transform .2s;}
+  nav.links .item:hover .caret{transform:rotate(180deg);}
+  .dropdown{
+    position:absolute; top:100%; left:0; background:var(--white);
+    border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 20px 40px rgba(11,42,107,.15);
+    padding:10px; min-width:190px;
+    opacity:0; visibility:hidden; transform:translateY(6px);
+    transition:.18s ease;
+  }
+  nav.links .item:hover .dropdown{opacity:1; visibility:visible; transform:translateY(0);}
+  .dropdown a{display:block; padding:9px 12px; border-radius:8px; font-weight:500; font-size:14px; color:var(--ink);}
+  .dropdown a:hover{background:var(--surface-alt); color:var(--blue);}
+  .navicons{display:flex; align-items:center; gap:18px;}
+  .navicons button{background:none; color:var(--navy); display:flex; align-items:center; justify-content:center;}
+  .cart-btn{position:relative;}
+  .cart-count{
+    position:absolute; top:-8px; right:-9px; background:var(--yellow); color:var(--navy);
+    font-size:11px; font-weight:800; width:19px; height:19px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono';
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative; padding:80px 32px 60px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,201,74,.25), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(79,143,255,.25), transparent 40%),
+      linear-gradient(160deg, var(--navy) 0%, var(--blue) 65%, #1140C4 100%);
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1240px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,201,74,.16); border:1px solid rgba(255,201,74,.4);
+    color:var(--yellow); font-family:'JetBrains Mono'; font-size:12.5px; font-weight:600;
+    padding:7px 14px; border-radius:100px; letter-spacing:.04em; margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:52px; line-height:1.06; font-weight:800; letter-spacing:-.02em;
+    margin-bottom:20px;
+  }
+  .hero h1 em{font-style:normal; color:var(--yellow);}
+  .hero p{font-size:17px; color:#CFDCFF; max-width:460px; line-height:1.6; margin-bottom:32px;}
+  .hero-ctas{display:flex; gap:14px; margin-bottom:38px;}
+  .btn{
+    padding:15px 26px; border-radius:12px; font-weight:700; font-size:15px;
+    display:inline-flex; align-items:center; gap:8px; transition:.2s ease;
+  }
+  .btn-primary{background:var(--yellow); color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(255,201,74,.35);}
+  .btn-ghost{background:rgba(255,255,255,.08); color:var(--white); border:1px solid rgba(255,255,255,.25);}
+  .btn-ghost:hover{background:rgba(255,255,255,.16);}
+  .hero-stats{display:flex; gap:34px;}
+  .hero-stats div b{display:block; font-family:'Sora'; font-size:24px; font-weight:800; color:var(--white);}
+  .hero-stats div span{font-size:12.5px; color:#AFC2F5;}
+
+  /* ===== 3D device stack ===== */
+  .stage{
+    position:relative; height:460px; perspective:1400px;
+  }
+  .laptop3d{
+    position:absolute; left:8%; top:38%;
+    width:340px; height:210px;
+    transform-style:preserve-3d;
+    transform:rotateX(50deg) rotateZ(-32deg) rotateY(2deg);
+    animation:floatY 7s ease-in-out infinite;
+  }
+  .laptop3d .base{
+    position:absolute; inset:0; border-radius:10px;
+    background:linear-gradient(135deg,#D9E4FA,#AFC2F5);
+    box-shadow:0 40px 70px -20px rgba(6,20,60,.55);
+  }
+  .laptop3d .keys{position:absolute; inset:14px; border-radius:6px; background:repeating-linear-gradient(90deg,#B9CBFF 0 26px, #CBD9FF 26px 27px);}
+  .laptop3d .screen{
+    position:absolute; left:0; bottom:100%; width:340px; height:210px;
+    transform-origin:bottom center; transform:rotateX(100deg);
+    background:linear-gradient(160deg,#0E1B45,#152B7A);
+    border-radius:10px 10px 3px 3px;
+    box-shadow: inset 0 0 0 6px #060F2E;
+  }
+  .laptop3d .screen .glow{position:absolute; inset:10px; border-radius:6px; background:linear-gradient(135deg, rgba(79,143,255,.5), rgba(255,201,74,.35)); filter:blur(1px);}
+  .laptop3d .screen .dot{position:absolute; width:8px; height:8px; border-radius:50%; background:var(--yellow); top:50%; left:50%; transform:translate(-50%,-50%);}
+
+  .phone3d{
+    position:absolute; right:16%; top:10%;
+    width:150px; height:300px;
+    background:linear-gradient(155deg,#0E1B45,#1D4ED8 55%, #0B2A6B);
+    border-radius:34px;
+    border:5px solid #0A1444;
+    box-shadow:0 45px 80px -20px rgba(6,20,60,.6), 0 0 0 1px rgba(255,255,255,.08) inset;
+    transform-style:preserve-3d;
+    transform:rotateY(-22deg) rotateX(10deg) rotateZ(4deg);
+    animation:floatY 7s ease-in-out infinite .6s;
+  }
+  .phone3d::before{
+    content:''; position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:46px; height:7px; border-radius:6px; background:rgba(0,0,0,.5);
+  }
+  .phone3d .apps{position:absolute; inset:32px 14px 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:9px;}
+  .phone3d .apps i{display:block; aspect-ratio:1; border-radius:9px; background:linear-gradient(140deg, var(--yellow), #FF9E4A); box-shadow:0 4px 10px rgba(0,0,0,.25);}
+  .phone3d .apps i:nth-child(2n){background:linear-gradient(140deg, #7FB2FF, var(--blue-light));}
+  .phone3d .apps i:nth-child(3n){background:linear-gradient(140deg,#fff, #C9D8FF);}
+
+  .badge-chip{
+    position:absolute; background:var(--white); color:var(--navy);
+    padding:10px 16px; border-radius:100px; font-size:13px; font-weight:700;
+    box-shadow:0 16px 30px rgba(6,20,60,.25);
+    display:flex; align-items:center; gap:7px;
+    animation:floatY 6s ease-in-out infinite;
+  }
+  .badge-chip .sw{width:8px; height:8px; border-radius:50%; background:var(--blue);}
+  .chip-a{top:6%; left:2%; animation-delay:.2s;}
+  .chip-b{bottom:8%; right:4%; animation-delay:1.4s;}
+  .chip-c{top:44%; right:0%; animation-delay:2.1s;}
+  @keyframes floatY{ 0%,100%{transform-origin:center; margin-top:0;} 50%{margin-top:-14px;} }
+  .laptop3d, .phone3d{ will-change:transform; }
+
+  /* ===== category strip ===== */
+  .cats{padding:64px 32px 20px;}
+  .section-head{text-align:center; max-width:560px; margin:0 auto 40px;}
+  .section-head .kicker{font-family:'JetBrains Mono'; font-size:12.5px; color:var(--blue); font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px;}
+  .section-head h2{font-size:32px; font-weight:800; letter-spacing:-.01em; margin-bottom:10px;}
+  .section-head p{color:#5A6C93; font-size:15px;}
+  .cat-row{display:grid; grid-template-columns:repeat(7,1fr); gap:16px;}
+  .cat-tile{
+    background:var(--white); border:1px solid var(--line); border-radius:16px;
+    padding:22px 10px; text-align:center; transition:.2s ease; cursor:pointer;
+  }
+  .cat-tile:hover{transform:translateY(-6px); box-shadow:0 20px 34px rgba(11,42,107,.12); border-color:var(--blue-light);}
+  .cat-tile .ico{
+    width:52px; height:52px; margin:0 auto 12px; border-radius:14px;
+    background:linear-gradient(150deg, var(--surface-alt), var(--white));
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    box-shadow:inset 0 0 0 1px var(--line);
+  }
+  .cat-tile span{font-size:13px; font-weight:700;}
+
+  /* ===== products ===== */
+  .products{padding:70px 32px;}
+  .filter-row{display:flex; justify-content:center; gap:10px; margin-bottom:40px; flex-wrap:wrap;}
+  .filter-pill{
+    padding:9px 18px; border-radius:100px; font-size:13.5px; font-weight:600;
+    background:var(--white); border:1px solid var(--line); color:var(--ink);
+    transition:.15s;
+  }
+  .filter-pill.active, .filter-pill:hover{background:var(--navy); color:var(--white); border-color:var(--navy);}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; perspective:1200px;}
+  .card{
+    background:var(--white); border-radius:var(--radius); border:1px solid var(--line);
+    padding:20px; transform-style:preserve-3d; transition:transform .12s ease-out, box-shadow .2s;
+    position:relative; overflow:hidden;
+  }
+  .card:hover{box-shadow:0 26px 50px -18px rgba(11,42,107,.35); border-color:transparent;}
+  .card .tag{
+    position:absolute; top:16px; left:16px; z-index:2;
+    background:var(--yellow); color:var(--navy); font-size:10.5px; font-weight:800;
+    padding:4px 9px; border-radius:100px; letter-spacing:.03em;
+  }
+  .card .thumb{
+    height:150px; border-radius:12px; margin-bottom:16px;
+    display:flex; align-items:center; justify-content:center; font-size:44px;
+    background:linear-gradient(150deg, var(--surface-alt), #DCE7FF);
+    transform:translateZ(30px);
+  }
+  .card h4{font-size:15.5px; font-weight:700; margin-bottom:4px; transform:translateZ(20px);}
+  .card .spec{font-size:12px; color:#7286AD; margin-bottom:14px; transform:translateZ(20px);}
+  .card .bottom{display:flex; align-items:center; justify-content:space-between; transform:translateZ(20px);}
+  .card .price{font-family:'JetBrains Mono'; font-weight:700; font-size:16px; color:var(--navy);}
+  .card .price small{display:block; font-size:10.5px; color:#9AABCB; font-weight:400; text-decoration:line-through; font-family:'Inter';}
+  .add-btn{
+    width:38px; height:38px; border-radius:10px; background:var(--navy); color:var(--white);
+    display:flex; align-items:center; justify-content:center; font-size:18px; transition:.2s;
+  }
+  .add-btn:hover{background:var(--blue);}
+
+  /* ===== support / trade-in banner ===== */
+  .support{
+    margin:20px 32px 70px; border-radius:24px; overflow:hidden;
+    background:linear-gradient(135deg, var(--surface-alt), var(--white));
+    border:1px solid var(--line);
+    display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  }
+  .support-copy{padding:52px;}
+  .support-copy h3{font-size:28px; font-weight:800; margin-bottom:10px;}
+  .support-copy p{color:#5A6C93; margin-bottom:24px; max-width:400px;}
+  .devices-row{display:flex; gap:26px; padding:52px; justify-content:center; flex-wrap:wrap;}
+  .devices-row div{text-align:center; font-size:12.5px; font-weight:700; color:var(--navy);}
+  .devices-row .ico2{
+    width:64px; height:64px; border-radius:16px; background:var(--white); margin-bottom:10px;
+    display:flex; align-items:center; justify-content:center; font-size:26px;
+    box-shadow:0 14px 26px rgba(11,42,107,.14); transition:.2s;
+  }
+  .devices-row div:hover .ico2{transform:translateY(-6px) rotateZ(-3deg); box-shadow:0 20px 30px rgba(11,42,107,.22);}
+
+  /* ===== footer ===== */
+  footer{background:var(--navy); color:#C6D5FA; padding:60px 32px 26px;}
+  .foot-grid{max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:36px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .foot-grid h5{color:var(--white); font-size:14px; margin-bottom:16px; font-family:'Sora';}
+  .foot-grid p, .foot-grid a{font-size:13.5px; line-height:2; color:#AFC2F5; display:block;}
+  .foot-grid a:hover{color:var(--yellow);}
+  .foot-logo{display:flex; align-items:center; gap:10px; color:var(--white); font-family:'Sora'; font-weight:800; font-size:20px; margin-bottom:14px;}
+  .bottom-bar{max-width:1240px; margin:20px auto 0; display:flex; justify-content:space-between; font-size:12.5px; color:#7C93D6;}
+
+  /* ===== cart drawer ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(6,14,40,.55); backdrop-filter:blur(3px);
+    z-index:200; opacity:0; visibility:hidden; transition:.25s;
+  }
+  .overlay.show{opacity:1; visibility:visible;}
+  .drawer{
+    position:fixed; top:0; right:-420px; width:400px; max-width:92vw; height:100%;
+    background:var(--white); z-index:201; box-shadow:-20px 0 50px rgba(0,0,0,.2);
+    transition:.3s cubic-bezier(.2,.8,.3,1); display:flex; flex-direction:column;
+  }
+  .drawer.show{right:0;}
+  .drawer-head{padding:22px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head h3{font-size:18px;}
+  .close-x{width:34px; height:34px; border-radius:10px; background:var(--surface-alt); font-size:16px;}
+  .drawer-items{flex:1; overflow-y:auto; padding:16px 24px;}
+  .cart-line{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--surface-alt);}
+  .cart-line .th{width:56px; height:56px; border-radius:10px; background:var(--surface-alt); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;}
+  .cart-line .info{flex:1;}
+  .cart-line .info h5{font-size:13.5px; margin-bottom:4px;}
+  .cart-line .info .p{font-family:'JetBrains Mono'; font-size:13px; color:var(--blue); font-weight:700;}
+  .qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .qty-ctrl button{width:22px; height:22px; border-radius:6px; background:var(--surface-alt); font-size:13px;}
+  .qty-ctrl span{font-size:13px; font-family:'JetBrains Mono'; min-width:14px; text-align:center;}
+  .rm{margin-left:auto; color:#B4324A; font-size:12px; font-weight:600;}
+  .empty-cart{text-align:center; padding:60px 20px; color:#9AABCB;}
+  .drawer-foot{padding:20px 24px; border-top:1px solid var(--line);}
+  .subtotal-row{display:flex; justify-content:space-between; margin-bottom:16px; font-weight:700;}
+  .subtotal-row .val{font-family:'JetBrains Mono'; color:var(--navy);}
+  .checkout-btn{width:100%; padding:16px; border-radius:12px; background:var(--navy); color:var(--white); font-weight:700; font-size:15px;}
+  .checkout-btn:hover{background:var(--blue);}
+  .checkout-btn:disabled{background:#C3CEE8; cursor:not-allowed;}
+  .wa-link{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    margin-top:12px; padding:12px; border-radius:12px; font-size:13px; font-weight:600;
+    color:#1D8A4A; background:#E7F8EE; border:1px solid #C3EFD4; transition:.15s;
+  }
+  .wa-link:hover{background:#D9F4E4;}
+
+  /* ===== modal ===== */
+  .modal{
+    position:fixed; inset:0; z-index:210; display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:.25s; padding:20px;
+  }
+  .modal.show{opacity:1; visibility:visible;}
+  .modal-box{
+    background:var(--white); border-radius:20px; width:460px; max-width:100%; max-height:88vh; overflow-y:auto;
+    padding:32px; transform:scale(.94) translateY(10px); transition:.25s;
+    box-shadow:0 40px 80px rgba(6,20,60,.35);
+  }
+  .modal.show .modal-box{transform:scale(1) translateY(0);}
+  .modal-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px;}
+  .modal-head h3{font-size:20px;}
+  .modal-head p{font-size:13px; color:#7286AD; margin-top:4px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:700; margin-bottom:6px; color:var(--navy);}
+  .field input, .field textarea{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:'Inter'; font-size:14px; background:var(--surface); transition:.15s;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--blue);}
+  .field textarea{resize:vertical; min-height:70px;}
+  .submit-btn{width:100%; padding:15px; border-radius:12px; background:var(--yellow); color:var(--navy); font-weight:800; font-size:15px; margin-top:6px;}
+  .submit-btn:hover{filter:brightness(.96);}
+
+  /* bank details view */
+  .bank-card{
+    background:linear-gradient(150deg, var(--navy), #14328A); border-radius:16px; padding:24px; color:var(--white); margin-bottom:18px;
+    position:relative; overflow:hidden;
+  }
+  .bank-card::after{content:'';position:absolute; width:180px; height:180px; background:rgba(255,201,74,.15); border-radius:50%; top:-80px; right:-60px;}
+  .bank-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:13.5px; position:relative; z-index:1;}
+  .bank-row:last-child{border-bottom:none;}
+  .bank-row .lbl{color:#AFC2F5;}
+  .bank-row .v{font-family:'JetBrains Mono'; font-weight:700; letter-spacing:.02em;}
+  .copy-btn{background:var(--yellow); color:var(--navy); font-size:10.5px; font-weight:800; padding:4px 8px; border-radius:6px; margin-left:8px;}
+  .success-tick{
+    width:60px; height:60px; border-radius:50%; background:linear-gradient(150deg,#3CCB7F,#1FA35F);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:28px; margin:0 auto 16px;
+  }
+  .order-ref{
+    background:var(--surface-alt); border-radius:10px; padding:12px 16px; text-align:center; font-family:'JetBrains Mono';
+    font-weight:700; color:var(--navy); margin-bottom:18px; font-size:14px; letter-spacing:.03em;
+  }
+  .note-box{background:var(--yellow-soft); border-radius:10px; padding:14px 16px; font-size:12.5px; color:#6B4C00; line-height:1.6; margin-bottom:20px;}
+  .btn-whatsapp{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:15px; border-radius:12px; background:#25D366; color:#fff;
+    font-weight:800; font-size:14.5px; transition:.15s;
+  }
+  .btn-whatsapp:hover{background:#1FBF5C;}
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--white); padding:12px 22px; border-radius:100px; font-size:13.5px; font-weight:600;
+    z-index:300; opacity:0; visibility:hidden; transition:.25s; box-shadow:0 20px 40px rgba(0,0,0,.3);
+  }
+  .toast.show{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+
+  @media(max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;}
+    .stage{height:320px;}
+    .cat-row{grid-template-columns:repeat(4,1fr);}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    nav.links{display:none;}
+    .support{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .hero h1{font-size:36px;}
+    .cat-row{grid-template-columns:repeat(3,1fr);}
+    .grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip">📍 Anuradhapura, Sri Lanka &nbsp;•&nbsp; <b>Genuine Apple Products</b> &nbsp;•&nbsp; Call / WhatsApp +94 76 917 0209</div>
+
+<header class="nav">
+  <div class="navrow">
+    <div class="logo"><div class="logo-mark"><div class="core"></div><div class="ring"></div></div>Apple<span>Hub</span></div>
+    <nav class="links">
+      <div class="item">Laptops <span class="caret">▾</span>
+        <div class="dropdown">
+          <a href="#products" onclick="filterCat('laptops')">All Laptops</a>
+          <a href="#products" onclick="filterCat('laptops')">MacBook Air</a>
+          <a href="#products" onclick="filterCat('laptops')">MacBook Pro</a>
+        </div>
+      </div>
+      <div class="item">MacBook <span class="caret">▾</span>
+        <div class="dropdown">
+          <a href="#products" onclick="filterCat('laptops')">All MacBook Collection</a>
+          <a href="#products" onclick="filterCat('laptops')">MacBook Air</a>
+          <a href="#products" onclick="filterCat('laptops')">MacBook Pro</a>
+          <a href="#products" onclick="filterCat('laptops')">Mac Mini</a>
+        </div>
+      </div>
+      <div class="item">iPad <span class="caret">▾</span>
+        <div class="dropdown">
+          <a href="#products" onclick="filterCat('ipad')">iPad Air</a>
+          <a href="#products" onclick="filterCat('ipad')">iPad Pro</a>
+        </div>
+      </div>
+      <div class="item">Mobile Phones <span class="caret">▾</span>
+        <div class="dropdown">
+          <a href="#products" onclick="filterCat('phones')">iPhone</a>
+          <a href="#products" onclick="filterCat('phones')">Android</a>
+        </div>
+      </div>
+      <a href="#products" class="item" onclick="filterCat('watch')">Apple Watch</a>
+      <a href="#products" class="item" onclick="filterCat('audio')">AirPods</a>
+      <div class="item">Accessories <span class="caret">▾</span>
+        <div class="dropdown">
+          <a href="#products" onclick="filterCat('acc')">Chargers &amp; Cables</a>
+          <a href="#products" onclick="filterCat('acc')">Cases &amp; Covers</a>
+        </div>
+      </div>
+    </nav>
+    <div class="navicons">
+      <button title="Search">🔍</button>
+      <button title="Account">👤</button>
+      <button class="cart-btn" title="Cart" onclick="openCart()">🛍<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">● TRADE IN · UPGRADE · SAVE</div>
+      <h1>Genuine Apple,<br>right here in <em>Anuradhapura</em>.</h1>
+      <p>AppleHub brings authentic iPhones, MacBooks, iPads and accessories to the heart of Anuradhapura — with island-wide delivery and real human support.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-primary">Shop the Collection →</a>
+        <a href="https://wa.me/94769170209" target="_top" class="btn btn-ghost">💬 Chat on WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>100%</b><span>Genuine Products</span></div>
+        <div><b>25+</b><span>Apple Devices Listed</span></div>
+        <div><b>Island-wide</b><span>Fast Delivery</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="laptop3d">
+        <div class="screen"><div class="glow"></div><div class="dot"></div></div>
+        <div class="base"><div class="keys"></div></div>
+      </div>
+      <div class="phone3d"><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="badge-chip chip-a"><span class="sw"></span> Verified Seller</div>
+      <div class="badge-chip chip-b"><span class="sw"></span> Warranty Included</div>
+      <div class="badge-chip chip-c"><span class="sw"></span> Best Island Prices</div>
+    </div>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Browse</div>
+      <h2>Shop by category</h2>
+      <p>Everything Apple, curated for Sri Lanka.</p>
+    </div>
+    <div class="cat-row">
+      <div class="cat-tile" onclick="filterCat('phones')"><div class="ico">📱</div><span>iPhone</span></div>
+      <div class="cat-tile" onclick="filterCat('laptops')"><div class="ico">💻</div><span>MacBook</span></div>
+      <div class="cat-tile" onclick="filterCat('ipad')"><div class="ico">📓</div><span>iPad</span></div>
+      <div class="cat-tile" onclick="filterCat('watch')"><div class="ico">⌚</div><span>Apple Watch</span></div>
+      <div class="cat-tile" onclick="filterCat('audio')"><div class="ico">🎧</div><span>AirPods</span></div>
+      <div class="cat-tile" onclick="filterCat('acc')"><div class="ico">🔌</div><span>Accessories</span></div>
+      <div class="cat-tile" onclick="filterCat('all')"><div class="ico">✨</div><span>All Products</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Store</div>
+      <h2>Featured products</h2>
+      <p>Tap the <b>+</b> to add straight to your cart.</p>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-pill active" data-cat="all">All</button>
+      <button class="filter-pill" data-cat="phones">iPhone</button>
+      <button class="filter-pill" data-cat="laptops">MacBook</button>
+      <button class="filter-pill" data-cat="ipad">iPad</button>
+      <button class="filter-pill" data-cat="watch">Apple Watch</button>
+      <button class="filter-pill" data-cat="audio">AirPods</button>
+      <button class="filter-pill" data-cat="acc">Accessories</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="support">
+    <div class="support-copy">
+      <h3>Have an old device?</h3>
+      <p>Trade in your current iPhone, iPad, Mac or Apple Watch and upgrade for less. Drop by our Anuradhapura store or call us to get a quote.</p>
+      <a href="tel:+94769170209" class="btn btn-primary" style="color:var(--navy)">📞 Call +94 76 917 0209</a>
+    </div>
+    <div class="devices-row">
+      <div><div class="ico2">📱</div>iPhone</div>
+      <div><div class="ico2">⌚</div>Apple Watch</div>
+      <div><div class="ico2">📓</div>iPad</div>
+      <div><div class="ico2">💻</div>Mac</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo"><div class="logo-mark"><div class="core"></div><div class="ring"></div></div>AppleHub</div>
+      <p style="max-width:260px;">Your trusted Apple reseller in Anuradhapura — genuine devices, fair prices, real support.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <a href="#products" onclick="filterCat('phones')">iPhone</a>
+      <a href="#products" onclick="filterCat('laptops')">MacBook</a>
+      <a href="#products" onclick="filterCat('ipad')">iPad</a>
+      <a href="#products" onclick="filterCat('watch')">Apple Watch</a>
+      <a href="#products" onclick="filterCat('audio')">AirPods</a>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <a href="tel:+94769170209">Contact Us</a>
+      <a href="https://wa.me/94769170209" target="_top">WhatsApp</a>
+      <a href="#">Warranty</a>
+      <a href="#">Trade-In</a>
+    </div>
+    <div>
+      <h5>Visit Us</h5>
+      <p>📍 Anuradhapura, Sri Lanka</p>
+      <p>📞 +94 76 917 0209</p>
+      <p>🕐 Open Daily · 9AM–8PM</p>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <span>© 2026 AppleHub. All rights reserved.</span>
+    <span>Made with care in Anuradhapura 🇱🇰</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close-x" onclick="closeAll()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span class="val" id="subtotalVal">Rs. 0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Proceed to Checkout</button>
+    <a href="#" id="cartWhatsapp" class="wa-link" target="_top">💬 Questions about these items? Chat on WhatsApp</a>
+  </div>
+</div>
+
+<!-- CHECKOUT FORM MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3>Complete your order</h3>
+        <p>We'll send your bank transfer details after this step.</p>
+      </div>
+      <button class="close-x" onclick="closeAll()">✕</button>
+    </div>
+    <form id="checkoutForm" onsubmit="return false;">
+      <div class="field"><label>Full Name</label><input type="text" id="cName" required placeholder="e.g. Rifaad Hussain"></div>
+      <div class="field"><label>Email Address</label><input type="email" id="cEmail" required placeholder="you@example.com"></div>
+      <div class="field"><label>Delivery Address</label><input type="text" id="cAddress" required placeholder="No, Street, City, District"></div>
+      <div class="field"><label>Order Description / Notes</label><textarea id="cDesc" placeholder="e.g. Color preference, delivery time, questions..."></textarea></div>
+      <a href="https://wa.me/94769170209" id="continueBtn" target="_top" rel="noopener" class="submit-btn" style="display:block; text-align:center; text-decoration:none;" onclick="return handleContinue(event)">Continue to Bank Details →</a>
+    </form>
+  </div>
+</div>
+
+<!-- BANK DETAILS MODAL -->
+<div class="modal" id="bankModal">
+  <div class="modal-box">
+    <div class="success-tick">✓</div>
+    <div class="modal-head" style="justify-content:center; text-align:center; display:block;">
+      <h3 style="text-align:center;">Order received!</h3>
+      <p style="text-align:center;">Complete payment via bank transfer to confirm your order.</p>
+    </div>
+    <div class="order-ref" id="orderRef">REF: AH-000000</div>
+
+    <div class="bank-card">
+      <div class="bank-row"><span class="lbl">Bank</span><span class="v">Bank of Ceylon (BOC)</span></div>
+      <div class="bank-row"><span class="lbl">Account Name</span><span class="v">Rifaad</span></div>
+      <div class="bank-row"><span class="lbl">Account Number</span><span class="v">432472348927 <button class="copy-btn" onclick="copyAcc()">COPY</button></span></div>
+      <div class="bank-row"><span class="lbl">Amount Due</span><span class="v" id="bankAmount">Rs. 0</span></div>
+    </div>
+
+    <div class="note-box">
+      📌 We've opened WhatsApp with your order details for you. Please transfer the amount above to the BOC account, then send your payment slip in that chat using reference <b id="refInline">AH-000000</b> so we can confirm and dispatch your order.
+    </div>
+
+    <a href="#" id="waSendBtn" target="_top" class="btn-whatsapp">💬 Didn't open? Tap here for WhatsApp</a>
+    <button class="submit-btn" onclick="finishOrder()" style="margin-top:10px;">Done — Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+/* ---------- product data ---------- */
+const products = [
+  // iPhone
+  {id:1, name:"iPhone 16 Pro", spec:"128GB · Titanium Blue", price:389000, old:415000, icon:"📱", cat:"phones", tag:"New"},
+  {id:2, name:"iPhone 16", spec:"128GB · Ultramarine", price:329000, old:0, icon:"📱", cat:"phones"},
+  {id:3, name:"iPhone 15", spec:"128GB · Midnight", price:279000, old:0, icon:"📱", cat:"phones"},
+  {id:4, name:"iPhone 15 Pro Max", spec:"256GB · Natural Titanium", price:459000, old:489000, icon:"📱", cat:"phones", tag:"Best Seller"},
+  {id:5, name:"iPhone 14", spec:"128GB · Starlight", price:229000, old:0, icon:"📱", cat:"phones"},
+  {id:6, name:"iPhone SE (3rd Gen)", spec:"64GB · Midnight", price:169000, old:0, icon:"📱", cat:"phones"},
+
+  // MacBook / Laptops
+  {id:7, name:"MacBook Air M3", spec:"13\" · 8GB/256GB", price:479000, old:0, icon:"💻", cat:"laptops", tag:"Popular"},
+  {id:8, name:"MacBook Air M3", spec:"15\" · 8GB/256GB", price:559000, old:0, icon:"💻", cat:"laptops"},
+  {id:9, name:"MacBook Pro M4", spec:"14\" · 16GB/512GB", price:849000, old:0, icon:"💻", cat:"laptops"},
+  {id:10, name:"MacBook Pro M4 Pro", spec:"16\" · 24GB/512GB", price:1249000, old:0, icon:"💻", cat:"laptops", tag:"New"},
+  {id:11, name:"Mac Mini M4", spec:"16GB/256GB", price:329000, old:0, icon:"💻", cat:"laptops"},
+  {id:12, name:"MacBook Air M2", spec:"13\" · 8GB/256GB", price:409000, old:439000, icon:"💻", cat:"laptops"},
+
+  // iPad
+  {id:13, name:"iPad Air", spec:"10.9\" · 64GB · Wi‑Fi", price:249000, old:269000, icon:"📓", cat:"ipad"},
+  {id:14, name:"iPad Pro M4", spec:"11\" · 256GB", price:459000, old:0, icon:"📓", cat:"ipad", tag:"New"},
+  {id:15, name:"iPad Pro M4", spec:"13\" · 256GB", price:589000, old:0, icon:"📓", cat:"ipad"},
+  {id:16, name:"iPad (10th Gen)", spec:"10.9\" · 64GB · Wi‑Fi", price:159000, old:0, icon:"📓", cat:"ipad"},
+  {id:17, name:"iPad Mini", spec:"8.3\" · 128GB · Wi‑Fi", price:219000, old:0, icon:"📓", cat:"ipad"},
+
+  // Apple Watch
+  {id:18, name:"Apple Watch Series 10", spec:"42mm · GPS", price:169000, old:0, icon:"⌚", cat:"watch"},
+  {id:19, name:"Apple Watch Series 10", spec:"46mm · GPS + Cellular", price:209000, old:0, icon:"⌚", cat:"watch"},
+  {id:20, name:"Apple Watch SE", spec:"40mm · GPS", price:99000, old:112000, icon:"⌚", cat:"watch"},
+  {id:21, name:"Apple Watch Ultra 2", spec:"49mm · Titanium", price:399000, old:0, icon:"⌚", cat:"watch", tag:"Premium"},
+
+  // AirPods
+  {id:22, name:"AirPods Pro 2", spec:"USB‑C · ANC", price:89000, old:0, icon:"🎧", cat:"audio", tag:"Best Seller"},
+  {id:23, name:"AirPods 4", spec:"Standard", price:52000, old:0, icon:"🎧", cat:"audio"},
+  {id:24, name:"AirPods 4", spec:"With ANC", price:69000, old:0, icon:"🎧", cat:"audio"},
+  {id:25, name:"AirPods Max", spec:"Over‑Ear · USB‑C", price:249000, old:269000, icon:"🎧", cat:"audio"},
+
+  // Accessories
+  {id:26, name:"20W USB‑C Charger", spec:"Fast Charge Adapter", price:9500, old:0, icon:"🔌", cat:"acc"},
+  {id:27, name:"MagSafe Charger", spec:"15W Wireless", price:18500, old:0, icon:"🔌", cat:"acc"},
+  {id:28, name:"USB‑C to USB‑C Cable", spec:"1m Braided", price:6500, old:0, icon:"🔌", cat:"acc"},
+  {id:29, name:"Clear Silicone Case", spec:"iPhone 16 Series", price:8500, old:0, icon:"🔌", cat:"acc"},
+  {id:30, name:"MagSafe Battery Pack", spec:"5000mAh", price:32000, old:0, icon:"🔌", cat:"acc", tag:"New"},
+  {id:31, name:"Apple Pencil Pro", spec:"For iPad Pro / Air", price:69000, old:0, icon:"🔌", cat:"acc"},
+];
+
+let cart = [];
+let currentCat = 'all';
+
+function fmt(n){ return "Rs. " + n.toLocaleString('en-LK'); }
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  const list = currentCat === 'all' ? products : products.filter(p => p.cat === currentCat);
+  grid.innerHTML = list.map(function(p){
+    var tagHtml = p.tag ? '<div class="tag">' + p.tag + '</div>' : '';
+    var oldHtml = p.old ? '<small>' + fmt(p.old) + '</small>' : '';
+    return `
+    <div class="card" data-tilt>
+      ${tagHtml}
+      <div class="thumb">${p.icon}</div>
+      <h4>${p.name}</h4>
+      <div class="spec">${p.spec}</div>
+      <div class="bottom">
+        <div class="price">${fmt(p.price)}${oldHtml}</div>
+        <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+      </div>
+    </div>
+  `;
+  }).join('');
+  attachTilt();
+}
+
+function filterCat(cat){
+  currentCat = cat;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderProducts();
+}
+
+document.getElementById('filterRow').addEventListener('click', e=>{
+  if(e.target.classList.contains('filter-pill')) filterCat(e.target.dataset.cat);
+});
+
+/* ---------- 3D tilt on cards ---------- */
+function attachTilt(){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(0)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateY(0) rotateX(0)'; });
+  });
+}
+
+/* subtle hero device parallax */
+document.querySelector('.hero').addEventListener('mousemove', e=>{
+  const x = (e.clientX/window.innerWidth - 0.5);
+  const y = (e.clientY/window.innerHeight - 0.5);
+  document.querySelector('.laptop3d').style.transform = `rotateX(${50 - y*6}deg) rotateZ(${-32 + x*6}deg) rotateY(2deg)`;
+  document.querySelector('.phone3d').style.transform = `rotateY(${-22 + x*10}deg) rotateX(${10 - y*8}deg) rotateZ(4deg)`;
+});
+
+/* ---------- cart logic ---------- */
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  const line = cart.find(c=>c.id===id);
+  if(line) line.qty++; else cart.push({...p, qty:1});
+  updateCart();
+  showToast(`${p.name} added to cart`);
+}
+function changeQty(id, delta){
+  const line = cart.find(c=>c.id===id);
+  if(!line) return;
+  line.qty += delta;
+  if(line.qty <= 0) cart = cart.filter(c=>c.id!==id);
+  updateCart();
+}
+function removeLine(id){ cart = cart.filter(c=>c.id!==id); updateCart(); }
+
+function updateCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const wrap = document.getElementById('drawerItems');
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="empty-cart">🛍<br><br>Your cart is empty.<br>Add something you love.</div>`;
+  } else {
+    wrap.innerHTML = cart.map(c=>`
+      <div class="cart-line">
+        <div class="th">${c.icon}</div>
+        <div class="info">
+          <h5>${c.name}</h5>
+          <div class="p">${fmt(c.price)}</div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${c.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${c.id},1)">+</button>
+            <span class="rm" onclick="removeLine(${c.id})">Remove</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  const subtotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('subtotalVal').textContent = fmt(subtotal);
+  document.getElementById('checkoutBtn').disabled = cart.length===0;
+
+  var waLines = ["Hi AppleHub! I have a question about:"];
+  cart.forEach(function(c){ waLines.push("- " + c.name + " (" + c.spec + ") x" + c.qty); });
+  if(cart.length===0){ waLines = ["Hi AppleHub! I'd like to ask about your products."]; }
+  var waMsg = encodeURIComponent(waLines.join("\n"));
+  document.getElementById('cartWhatsapp').href = "https://wa.me/94769170209?text=" + waMsg;
+}
+
+/* ---------- drawer / modals ---------- */
+function openCart(){
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('drawer').classList.add('show');
+}
+function closeAll(){
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('drawer').classList.remove('show');
+  document.getElementById('checkoutModal').classList.remove('show');
+  document.getElementById('bankModal').classList.remove('show');
+}
+function openCheckout(){
+  document.getElementById('drawer').classList.remove('show');
+  document.getElementById('checkoutModal').classList.add('show');
+}
+
+function handleContinue(e){
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const address = document.getElementById('cAddress').value.trim();
+  const desc = document.getElementById('cDesc').value.trim();
+
+  // Manual validation since this is a real link, not a form submit button.
+  if(!name || !email || !address){
+    e.preventDefault();
+    if(!name) document.getElementById('cName').focus();
+    else if(!email) document.getElementById('cEmail').focus();
+    else document.getElementById('cAddress').focus();
+    showToast('Please fill in name, email and address first');
+    return false;
+  }
+
+  const subtotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const ref = "AH-" + Math.floor(100000 + Math.random()*899999);
+
+  document.getElementById('orderRef').textContent = "REF: " + ref;
+  document.getElementById('refInline').textContent = ref;
+  document.getElementById('bankAmount').textContent = fmt(subtotal);
+
+  var waLines = [];
+  waLines.push("Hi AppleHub, I'd like to confirm my order.");
+  waLines.push("Order Ref: " + ref);
+  waLines.push("Name: " + name);
+  waLines.push("Email: " + email);
+  waLines.push("Address: " + address);
+  waLines.push("");
+  waLines.push("Items:");
+  cart.forEach(function(c){ waLines.push("- " + c.name + " (" + c.spec + ") x" + c.qty + " - " + fmt(c.price*c.qty)); });
+  waLines.push("");
+  waLines.push("Total: " + fmt(subtotal));
+  if(desc){ waLines.push("Notes: " + desc); }
+  waLines.push("");
+  waLines.push("I'll send the bank transfer slip here once payment is done.");
+  var waMsg = encodeURIComponent(waLines.join("\n"));
+  var waUrl = "https://wa.me/94769170209?text=" + waMsg;
+
+  // Update both this link's own href and the fallback button's href to the
+  // real WhatsApp URL. Because this is a genuine <a> element, the browser's
+  // own click-to-navigate takes over after this handler returns — no
+  // window.open()/location tricks needed, so it isn't treated as a blocked popup.
+  document.getElementById('continueBtn').href = waUrl;
+  document.getElementById('waSendBtn').href = waUrl;
+
+  // In a real store this order (name/email/address/desc/cart/ref) would be sent to a server here.
+  document.getElementById('checkoutModal').classList.remove('show');
+  document.getElementById('bankModal').classList.add('show');
+
+  return true; // allow the native anchor navigation to WhatsApp to proceed
+}
+
+function copyAcc(){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText('432472348927');
+  }
+  showToast('Account number copied');
+}
+
+function finishOrder(){
+  closeAll();
+  cart = [];
+  updateCart();
+  document.getElementById('checkoutForm').reset();
+  showToast("Thank you! We'll confirm your order shortly.");
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
